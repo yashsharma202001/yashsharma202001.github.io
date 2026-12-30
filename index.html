@@ -129,7 +129,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1p
     <p>ASP.NET Core, C#, Angular and SQL Server developer leading a team at DBLBTECH. I work on a multi-tenant ERP and POS platform, warehouse and last-mile logistics, GST and finance modules, and integrations with Shopify and Microsoft Dynamics 365 Business Central.</p>
     <div class="btns">
       <a class="btn main" href="#work">See my work</a>
-      <a class="btn" href="#contact">Get in touch</a>
+      <a class="btn" href="Yash_Sharma_Resume.pdf" download>Download resume</a>
     </div>
   </div>
 
@@ -230,7 +230,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1p
   const CONTACT = {
     linkedin: "https://www.linkedin.com/in/yash-sharma-948486271",
     email: "",      // e.g. "you@example.com"
-    resume: ""      // e.g. "resume.pdf" placed next to index.html
+    resume: "Yash_Sharma_Resume.pdf"
   };
 
   const shopify = {
@@ -301,7 +301,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1p
   ];
 
   const skills = [
-    ["Backend", [".NET 8", "C#", "ASP.NET Core Web API", "ASP.NET MVC", "Entity Framework Core", "Dapper", "Windows Services", "REST APIs"]],
+    ["Backend", [".NET 8", "C#", "ASP.NET Core Web API", "ASP.NET MVC", "Blazor", "Entity Framework Core", "Dapper", "Windows Services", "REST APIs"]],
     ["Frontend", ["Angular", "TypeScript", "HTML", "SCSS", "Responsive design"]],
     ["Database", ["SQL Server", "T-SQL", "Stored procedures", "MySQL", "Query optimization", "Database design"]],
     ["Integrations", ["Shopify GraphQL Admin API", "Webhooks", "Business Central (functional)", "System integration"]],
@@ -331,7 +331,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1p
   const btns = [];
   if (CONTACT.linkedin) btns.push(`<a class="btn main" href="${CONTACT.linkedin}">Connect on LinkedIn</a>`);
   if (CONTACT.email) btns.push(`<a class="btn" href="mailto:${CONTACT.email}">${CONTACT.email}</a>`);
-  if (CONTACT.resume) btns.push(`<a class="btn" href="${CONTACT.resume}">Download resume</a>`);
+  if (CONTACT.resume) btns.push(`<a class="btn" href="${CONTACT.resume}" download>Download resume</a>`);
   if (!btns.length) btns.push(`<span class="btn main">Find me on LinkedIn: Yash Sharma</span>`);
   $("contactbtns").innerHTML = btns.join("");
 
