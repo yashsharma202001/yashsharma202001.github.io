@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every rupee must match</title>
+<meta name="claude:search" content="A case study page on posting online orders into an ERP's accounts exactly once: shipment-based invoicing, database-enforced duplicate protection, receipts only for money received, refunds per invoice and GST rounding. Dark page with numbered chapters, fact tiles and lessons learned. Also an engineering write-up or technical blog post.">
+<meta name="description" content="Case study by Yash Sharma: how a Shopify order reaches ERP accounting once, completely and to the paisa.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Every rupee must match | Yash Sharma">
+<meta property="og:description" content="How one online order becomes up to six kinds of ERP documents, posted once, completely and to the paisa.">
+<meta property="og:image" content="https://yashsharma202001.github.io/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="index.html"><i>YS</i>Yash Sharma</a>
+  <div class="links"><a href="index.html#work">Work</a><a href="index.html#cases" aria-current="page">Case studies</a><a href="index.html#contact">Contact</a></div>
+  <a class="btn main" href="Yash_Sharma_Resume.pdf" download>Resume</a>
+</div></nav>
+
+<header class="band hero case-hero"><div class="wrap">
+  <a class="crumb" href="index.html#cases">← All case studies</a>
+  <span class="kick hot">Case study · Accounting × integration</span>
+  <h1>Every rupee must match</h1>
+  <p class="intro">How a Shopify order reaches the ERP's accounting books: once, completely and to the paisa, even when shipments are partial, refunds arrive later and requests time out.</p>
+  <div class="facts">
+    <div><strong>6</strong><span>kinds of ERP documents from one order</span></div>
+    <div><strong>0.00</strong><span>customer balance after sale, return and refund</span></div>
+    <div><strong>0.02</strong><span>GST difference, absorbed by round-off</span></div>
+  </div>
+</div></header>
+
+<main class="band article"><div class="wrap">
+
+  <section class="chapter"><i>1</i><div>
+    <h2>The problem</h2>
+    <p>One online order touches the ERP many times, and every step must be automatic, safe to retry and never posted twice.</p>
+    <div class="docs">
+      <div><b>1</b><span><em>Sales Order</em>a commitment that posts nothing</span></div>
+      <div><b>2</b><span><em>Warehouse Shipment</em>often several, because partial dispatch is normal</span></div>
+      <div><b>3</b><span><em>Sales Invoice</em>one per shipment</span></div>
+      <div><b>4</b><span><em>Customer Receipt</em>the money that came in</span></div>
+      <div><b>5</b><span><em>Sales Return</em>a refund can touch any invoice</span></div>
+      <div><b>6</b><span><em>Payment Voucher</em>the money paid back</span></div>
+    </div>
+  </div></section>
+
+  <section class="chapter"><i>2</i><div>
+    <h2>Book the sale only when it ships</h2>
+    <ul>
+      <li><b>Order → nothing.</b> Importing the order books no revenue and moves no stock.</li>
+      <li><b>Shipment → stock.</b> The warehouse dispatch is the one document that moves stock.</li>
+      <li><b>Invoice → money.</b> Revenue, receivable and GST post at the invoice, raised only for what was actually shipped.</li>
+    </ul>
+    <p>Exactly one document moves stock, and exactly one posts revenue. That rule alone removed a whole class of double-counting bugs.</p>
+  </div></section>
+
+  <section class="chapter"><i>3</i><div>
+    <h2>Never post twice: let the database decide</h2>
+    <p>Checking "does it exist?" before inserting is a race: two workers can both see "no" and both insert.</p>
+    <div class="callout">Every order, invoice, receipt and return carries a reference such as <code>shop1:shipment-42</code>, protected by a unique index. A duplicate insert is caught and becomes an update.</div>
+    <p>One case needed extra care. If the ERP posted an invoice but the caller timed out before saving the reference, the next run <b>adopts</b> that invoice instead of posting a second one. An invoice raised by hand is never adopted.</p>
+  </div></section>
+
+  <section class="chapter"><i>4</i><div>
+    <h2>Receipt only money that has arrived</h2>
+    <div class="callout"><b>Receiptable</b> = received in Shopify − already receipted (including receipts entered by hand)</div>
+    <ul>
+      <li>Oldest invoice first, whole invoices only.</li>
+      <li>Cash on Delivery settles itself: no money received, no receipt.</li>
+      <li>Settlement is gross: refunds go out as a separate payment, never netted into a receipt.</li>
+    </ul>
+  </div></section>
+
+  <section class="chapter"><i>5</i><div>
+    <h2>Refunds follow the invoice, not the order</h2>
+    <ul>
+      <li>One Sales Return per invoice the refund touches, because a part-shipped order has several invoices.</li>
+      <li>Priced from the invoice, then checked against Shopify. A mismatch means a goodwill refund: refused and shown to a person.</li>
+      <li>Stock comes back only for stocked items that were restocked, so no phantom stock.</li>
+      <li>The money paid back is a Payment Voucher for what Shopify actually refunded.</li>
+    </ul>
+  </div></section>
+
+  <section class="chapter"><i>6</i><div>
+    <h2>The paisa problem</h2>
+    <div class="callout"><code>110.05 × 9% = 9.9045 → 9.90</code></div>
+    <p>Each shipment's invoice rounds its own tax, so across a split order the GST ledgers can land a paisa short of what Shopify charged. The ERP's round-off ledger absorbs the difference, and the customer's receivable still matches Shopify exactly.</p>
+    <p>On a test order: GST charged 39.62, GST ledgers 39.60 plus 0.02 round-off, and the customer balance closed at 0.00.</p>
+  </div></section>
+
+  <section class="chapter"><i>7</i><div>
+    <h2>What I learned</h2>
+    <div class="lessons">
+      <div><b>Duplicates belong to the database</b>Protection goes in a unique index, not in an if-statement.</div>
+      <div><b>Learn the accounting first</b>The hard bugs were business rules, not APIs.</div>
+      <div><b>Design for partial everything</b>Partial shipments, partial refunds, partial failures and timeouts.</div>
+      <div><b>Never guess with money</b>When the numbers don't agree, stop and show a person.</div>
+    </div>
+  </div></section>
+
+  <a class="next" href="one-order-many-warehouses.html" style="margin-top:20px">
+    <span><small>Next case study</small><b>One order, many warehouses</b></span><span class="more">Read →</span>
+  </a>
+</div></main>
+
+<footer><span>© <span id="yr"></span> Yash Sharma</span><a href="index.html" style="text-decoration:none">Back to portfolio</a></footer>
+<script>{ document.getElementById("yr").textContent = new Date().getFullYear(); }</script>
+</body>
+</html>

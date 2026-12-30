@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One order, many warehouses</title>
+<meta name="claude:search" content="A case study page on splitting online orders across the nearest warehouses that have stock: offline pincode distance, a greedy nearest-first planner, exact money splits, saved plans for safe retries and a gradual rollout. Dark page with numbered chapters, fact tiles and lessons learned. Also an engineering write-up or technical blog post.">
+<meta name="description" content="Case study by Yash Sharma: splitting Shopify orders across the nearest warehouses with stock, without losing a unit or a paisa.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="One order, many warehouses | Yash Sharma">
+<meta property="og:description" content="Splitting online orders across the nearest warehouses that have the stock, without losing a unit or a paisa.">
+<meta property="og:image" content="https://yashsharma202001.github.io/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="index.html"><i>YS</i>Yash Sharma</a>
+  <div class="links"><a href="index.html#work">Work</a><a href="index.html#cases" aria-current="page">Case studies</a><a href="index.html#contact">Contact</a></div>
+  <a class="btn main" href="Yash_Sharma_Resume.pdf" download>Resume</a>
+</div></nav>
+
+<header class="band hero case-hero"><div class="wrap">
+  <a class="crumb" href="index.html#cases">← All case studies</a>
+  <span class="kick hot">Case study · Logistics × algorithms</span>
+  <h1>One order, many warehouses</h1>
+  <p class="intro">Shipping each line of an online order from the nearest warehouse that has the stock, without dropping a unit, breaking the totals or half-booking a paid order.</p>
+  <div class="facts">
+    <div><strong>19k</strong><span>pincodes in an offline distance table</span></div>
+    <div><strong>6</strong><span>small steps, each tested before the next</span></div>
+    <div><strong>Off</strong><span>by default, behind a per-shop switch</span></div>
+  </div>
+</div></header>
+
+<main class="band article"><div class="wrap">
+
+  <section class="chapter"><i>1</i><div>
+    <h2>The problem</h2>
+    <p>Every online order used to go to one default warehouse. That warehouse could be on the other side of the country from the customer, or missing items that other warehouses had on the shelf.</p>
+    <div class="callout"><b>The goal:</b> ship each line from the nearest warehouse with stock. Never drop a unit. Never half-book a paid order.</div>
+  </div></section>
+
+  <section class="chapter"><i>2</i><div>
+    <h2>Distance without a live API</h2>
+    <ul>
+      <li><b>Offline pincode table.</b> About 19,000 Indian pincodes with coordinates, loaded once. No external geocoding call sits on the order path, because a slow API must never hold up orders.</li>
+      <li><b>Rank the warehouses.</b> Great-circle (haversine) distance from the ship-to pincode to each eligible warehouse. Warehouses without coordinates go last.</li>
+    </ul>
+  </div></section>
+
+  <section class="chapter"><i>3</i><div>
+    <h2>Nearest first, split only when needed</h2>
+    <div class="docs">
+      <div><b>A</b><span><em>Nearest has 5, order needs 3</em>all 3 ship from it</span></div>
+      <div><b>B</b><span><em>Nearest has 2, order needs 5</em>2 from the nearest, 3 spill to the next nearest</span></div>
+      <div><b>C</b><span><em>Nobody has the last unit</em>held and shown on a Needs Attention screen, never silently dropped</span></div>
+    </div>
+    <p>The planner is pure code, with no database and no clock, so every rule is covered by unit tests.</p>
+  </div></section>
+
+  <section class="chapter"><i>4</i><div>
+    <h2>Every share adds back to the paisa</h2>
+    <ul>
+      <li>One ERP sales order per warehouse, each with its own shipment and invoice.</li>
+      <li>Discounts are prorated across the legs.</li>
+      <li>The shipping charge is split by each warehouse's goods value.</li>
+      <li>Rounding remainders go to one leg, so the shares sum exactly.</li>
+    </ul>
+    <div class="callout"><b>All or nothing:</b> the total of all legs is checked against Shopify's total before anything is booked.</div>
+  </div></section>
+
+  <section class="chapter"><i>5</i><div>
+    <h2>Same plan, every time</h2>
+    <p>If an import fails halfway, the retry reuses the saved plan instead of recalculating against stock that has since changed.</p>
+    <div class="callout">Each leg has its own unique reference, such as <code>order-1001:wh-7</code>, while sharing the order number. Re-running creates only the legs that are missing.</div>
+    <p>Downstream, fulfilments, invoices, payments and refunds group the legs by the shared order number, and a cancel from Shopify checks every leg before cancelling them all.</p>
+  </div></section>
+
+  <section class="chapter"><i>6</i><div>
+    <h2>A safe rollout</h2>
+    <ul>
+      <li>A per-shop switch: the feature does nothing until a shop turns it on.</li>
+      <li>A one-warehouse plan produces exactly the same order as before.</li>
+      <li>Problems surface on a Needs Attention tab with the reason.</li>
+    </ul>
+  </div></section>
+
+  <section class="chapter"><i>7</i><div>
+    <h2>What I learned</h2>
+    <div class="lessons">
+      <div><b>Keep decisions pure</b>The decision logic is the part worth testing hardest.</div>
+      <div><b>No live calls on the order path</b>Anything slow or flaky belongs outside it.</div>
+      <div><b>Save decisions</b>Retries should repeat a decision, not remake it.</div>
+      <div><b>Ship behind a switch</b>And leave the old path untouched until the new one is proven.</div>
+    </div>
+  </div></section>
+
+  <a class="next" href="every-rupee-must-match.html" style="margin-top:20px">
+    <span><small>Other case study</small><b>Every rupee must match</b></span><span class="more">Read →</span>
+  </a>
+</div></main>
+
+<footer><span>© <span id="yr"></span> Yash Sharma</span><a href="index.html" style="text-decoration:none">Back to portfolio</a></footer>
+<script>{ document.getElementById("yr").textContent = new Date().getFullYear(); }</script>
+</body>
+</html>
