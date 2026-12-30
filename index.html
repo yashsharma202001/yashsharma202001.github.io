@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yash Sharma portfolio</title>
+<meta name="claude:search" content="A personal developer portfolio for a senior .NET full stack developer and team lead. Visitors read about ERP, warehouse, point-of-sale and Shopify integration projects, two case studies, a career timeline and a skills list. Black and white with a mint accent and an illustrated diagram of connected store, warehouse and online shop systems. Also a resume site or developer CV page.">
+<meta name="description" content="Yash Sharma, Senior .NET Full Stack Developer and Team Lead. ASP.NET Core, C#, Angular, SQL Server. ERP, WMS, POS, Shopify and Business Central integrations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0c0c);--ink:light-dark(#0b0c0c,#f2f4f3);--soft:light-dark(#5a605d,#a8b0ac);--line:light-dark(#e3e6e4,#262a28);--mint:#b8f5d0;--mintInk:#0b2a1a;--panel:light-dark(#f4f6f5,#141716)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,5.4vw,60px);font-weight:700}
+h2{font-size:clamp(30px,3.6vw,44px);font-weight:700;margin-bottom:12px}
+h3{font-size:21px;font-weight:700;line-height:1.2}
+p{margin:0 0 14px;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(44px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--soft);font-size:18px;margin-bottom:32px}
+
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
+nav b{font-family:"Space Grotesk",sans-serif;font-size:19px;margin-right:auto;white-space:nowrap}
+nav .links{display:flex;gap:4px;overflow-x:auto}
+nav .links a{flex:none;text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:500;font-size:15px;color:var(--soft)}
+nav .links a:hover,nav .links a:focus-visible{color:var(--ink);background:var(--panel)}
+@media(max-width:640px){nav .links{display:none}}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;min-height:min(86vh,760px)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.role{display:inline-block;background:var(--mint);color:var(--mintInk);font-weight:600;padding:6px 14px;border-radius:999px;margin-bottom:22px;font-size:15px}
+.hero p{font-size:18px;color:var(--soft);margin:22px 0 30px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,a:focus-visible{outline:3px solid #2bb673;outline-offset:3px}
+.scene{width:100%;height:auto;display:block}
+.scene text{font-family:Inter,system-ui,sans-serif;font-size:15px;font-weight:600;fill:var(--ink)}
+.scene .sub{font-size:12.5px;font-weight:500;fill:var(--soft)}
+
+.facts{background:var(--mint);color:var(--mintInk)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+@media(max-width:760px){.facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.facts strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:clamp(30px,3.6vw,46px);line-height:1}
+.facts span{font-size:15px}
+
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--panel);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.card.big{grid-column:1/-1;background:var(--ink);color:var(--bg)}
+.card.big .meta,.card.big li{color:color-mix(in srgb,var(--bg) 75%,transparent)}
+.card.big ul{columns:2;column-gap:32px;padding-left:18px;margin:6px 0 0}
+@media(max-width:700px){.card.big ul{columns:1}}
+.card.big li{margin-bottom:6px;break-inside:avoid}
+.card.big li b{color:var(--bg)}
+.meta{font-size:14px;color:var(--soft)}
+.card p{margin:0;font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font-size:13px;padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
+.card.big .tags span{border-color:color-mix(in srgb,var(--bg) 30%,transparent)}
+
+.cases{background:var(--panel)}
+.case{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);padding-block:34px;border-top:1px solid var(--line)}
+.case:first-of-type{border-top:0}
+@media(max-width:820px){.case{grid-template-columns:minmax(0,1fr)}}
+.case h3{font-size:clamp(24px,2.6vw,32px);margin-bottom:12px}
+.steps{display:grid;gap:10px}
+.step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;background:var(--bg);border-radius:14px;padding:14px 18px;align-items:start}
+.step i{font-style:normal;font-family:"Space Grotesk",sans-serif;font-weight:700;width:34px;height:34px;border-radius:50%;background:var(--mint);color:var(--mintInk);display:grid;place-items:center}
+.step b{display:block}
+.step span{color:var(--soft);font-size:15px}
+.result{margin-top:14px;font-weight:600}
+.result em{font-style:normal;background:var(--mint);color:var(--mintInk);padding:1px 8px;border-radius:6px}
+
+.tl{position:relative;display:grid;gap:4px;max-width:860px}
+.tl div{display:grid;grid-template-columns:120px 26px minmax(0,1fr);gap:14px;padding-block:14px;position:relative}
+.tl div::before{content:"";position:absolute;left:146px;top:0;bottom:0;width:2px;background:var(--line)}
+.tl time{font-weight:600;color:var(--soft);font-size:15px;padding-top:2px}
+.tl u{width:16px;height:16px;border-radius:50%;border:3px solid var(--ink);background:var(--bg);margin:5px 0 0 5px;position:relative;z-index:1;text-decoration:none}
+.tl .now u{background:var(--mint);border-color:var(--mintInk)}
+.tl b{display:block;font-size:18px}
+.tl span{color:var(--soft);font-size:15.5px}
+@media(max-width:560px){.tl div{grid-template-columns:26px minmax(0,1fr)}.tl div::before{left:12px}.tl time{grid-column:2;order:-1;padding:0}.tl u{grid-row:1/3;grid-column:1}}
+
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+@media(max-width:900px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.skills{grid-template-columns:minmax(0,1fr)}}
+.skills h3{font-size:17px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--panel);padding:7px 12px;border-radius:10px;font-size:14.5px}
+
+.contact{background:var(--ink);color:var(--bg)}
+.contact p{color:color-mix(in srgb,var(--bg) 72%,transparent);font-size:18px}
+.contact .btn{border-color:var(--bg)}
+.contact .btn.main{background:var(--mint);color:var(--mintInk);border-color:var(--mint)}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <b>Yash Sharma</b>
+  <div class="links">
+    <a href="#work">Work</a><a href="#cases">Case studies</a><a href="#journey">Journey</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<header class="band"><div class="wrap hero">
+  <div>
+    <span class="role">Senior .NET Full Stack Developer · Team Lead</span>
+    <h1>I build the systems that keep stores, warehouses and online shops in step.</h1>
+    <p>ASP.NET Core, C#, Angular and SQL Server developer leading a team at DBLBTECH. I work on a multi-tenant ERP and POS platform, warehouse and last-mile logistics, GST and finance modules, and integrations with Shopify and Microsoft Dynamics 365 Business Central.</p>
+    <div class="btns">
+      <a class="btn main" href="#work">See my work</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </div>
+
+  <svg class="scene" viewBox="0 0 560 480" role="img" aria-label="Diagram: a store counter, a warehouse and an online shop all connected to one ERP server">
+    <defs>
+      <linearGradient id="srv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f2d"/><stop offset="1" stop-color="#0b0c0c"/></linearGradient>
+      <linearGradient id="bag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8f5d0"/><stop offset="1" stop-color="#7fe0a8"/></linearGradient>
+    </defs>
+    <circle cx="280" cy="250" r="210" fill="var(--panel)"/>
+    <g stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="7 7" fill="none" opacity=".55">
+      <path d="M150 140 C 200 170, 230 200, 258 228"/>
+      <path d="M420 140 C 370 170, 330 200, 302 228"/>
+      <path d="M280 395 L 280 320"/>
+    </g>
+    <g fill="#2bb673">
+      <circle cx="205" cy="182" r="6"/><circle cx="352" cy="180" r="6"/><circle cx="280" cy="360" r="6"/>
+    </g>
+
+    <!-- ERP server -->
+    <ellipse cx="280" cy="322" rx="62" ry="10" fill="var(--ink)" opacity=".15"/>
+    <rect x="236" y="214" width="88" height="104" rx="10" fill="url(#srv)"/>
+    <rect x="236" y="214" width="88" height="6" rx="3" fill="#4a514e"/>
+    <g fill="#3a403d"><rect x="248" y="232" width="64" height="18" rx="4"/><rect x="248" y="258" width="64" height="18" rx="4"/><rect x="248" y="284" width="64" height="18" rx="4"/></g>
+    <g fill="#b8f5d0"><circle cx="300" cy="241" r="3"/><circle cx="300" cy="267" r="3"/><circle cx="300" cy="293" r="3"/></g>
+    <text x="340" y="262">ERP</text><text class="sub" x="340" y="280">one source of truth</text>
+
+    <!-- POS counter -->
+    <ellipse cx="120" cy="150" rx="66" ry="9" fill="var(--ink)" opacity=".15"/>
+    <rect x="62" y="104" width="116" height="44" rx="6" fill="var(--ink)"/>
+    <rect x="62" y="104" width="116" height="6" rx="3" fill="#4a514e"/>
+    <rect x="96" y="58" width="56" height="40" rx="5" fill="#2a2f2d"/>
+    <rect x="101" y="63" width="46" height="28" rx="3" fill="#b8f5d0"/>
+    <rect x="119" y="98" width="10" height="8" fill="#2a2f2d"/>
+    <rect x="72" y="88" width="20" height="16" rx="3" fill="#e9ecea" stroke="var(--ink)" stroke-width="1.5"/>
+    <text x="62" y="178">Store POS</text><text class="sub" x="62" y="196">billing, payments</text>
+
+    <!-- Online shop bag -->
+    <ellipse cx="440" cy="152" rx="50" ry="8" fill="var(--ink)" opacity=".15"/>
+    <path d="M405 78 h70 l8 70 h-86 z" fill="url(#bag)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M422 90 v-12 a18 18 0 0 1 36 0 v12" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="422" cy="92" r="3.5" fill="var(--ink)"/><circle cx="458" cy="92" r="3.5" fill="var(--ink)"/>
+    <text x="400" y="178">Online shop</text><text class="sub" x="400" y="196">Shopify orders</text>
+
+    <!-- Warehouse -->
+    <ellipse cx="280" cy="452" rx="92" ry="9" fill="var(--ink)" opacity=".15"/>
+    <path d="M196 410 L280 372 L364 410 Z" fill="var(--ink)"/>
+    <rect x="204" y="408" width="152" height="42" fill="#e9ecea" stroke="var(--ink)" stroke-width="2.5"/>
+    <rect x="258" y="420" width="44" height="30" fill="#2a2f2d"/>
+    <g stroke="#4a514e" stroke-width="1.5"><line x1="258" y1="428" x2="302" y2="428"/><line x1="258" y1="436" x2="302" y2="436"/><line x1="258" y1="444" x2="302" y2="444"/></g>
+    <rect x="214" y="426" width="30" height="24" fill="#b8f5d0" stroke="var(--ink)" stroke-width="2"/>
+    <rect x="316" y="426" width="30" height="24" fill="#b8f5d0" stroke="var(--ink)" stroke-width="2"/>
+    <text x="376" y="424">Warehouse</text><text class="sub" x="376" y="442">pick, pack, ship</text>
+  </svg>
+</div></header>
+
+<section class="facts band" aria-label="At a glance"><div class="wrap">
+  <div><strong>Sep 2024</strong><span>joined DBLBTECH with no prior tech experience</span></div>
+  <div><strong>Team Lead</strong><span>leading the development team since June 2026</span></div>
+  <div><strong>9</strong><span>major projects across ERP, WMS, finance and integrations</span></div>
+  <div><strong>2-way</strong><span>Shopify and Business Central integrations</span></div>
+</div></section>
+
+<section id="work" class="band"><div class="wrap">
+  <h2>Selected work</h2>
+  <p class="lede">Built for an ERP product used by retail and logistics businesses, including an international client.</p>
+  <div class="grid" id="projects"></div>
+</div></section>
+
+<section id="cases" class="band cases"><div class="wrap">
+  <h2>Case studies</h2>
+  <p class="lede">Two of the harder problems from the Shopify integration, and how they were solved.</p>
+  <div id="caselist"></div>
+</div></section>
+
+<section id="journey" class="band"><div class="wrap">
+  <h2>From zero tech experience to Team Lead</h2>
+  <p class="lede">Everything here was learned on live production code.</p>
+  <div class="tl" id="timeline"></div>
+</div></section>
+
+<section id="skills" class="band cases"><div class="wrap">
+  <h2>Skills</h2>
+  <p class="lede">Tools and domains I use every week.</p>
+  <div class="skills" id="skilllist"></div>
+</div></section>
+
+<section id="contact" class="band contact"><div class="wrap">
+  <h2>Let's talk</h2>
+  <p>Open to senior .NET, full stack and team lead roles: remote, hybrid or on-site.</p>
+  <div class="btns" id="contactbtns"></div>
+</div></section>
+
+<footer>© <span id="yr"></span> Yash Sharma · Senior .NET Full Stack Developer</footer>
+
+<script>
+{
+  // Fill these in before publishing the site. Empty values hide the button.
+  const CONTACT = {
+    linkedin: "https://www.linkedin.com/in/yash-sharma-948486271",
+    email: "",      // e.g. "you@example.com"
+    resume: ""      // e.g. "resume.pdf" placed next to index.html
+  };
+
+  const shopify = {
+    title: "Shopify ⇄ ERP integration connector",
+    meta: "Sep 2026 – present · Project Manager",
+    text: "A two-way connector between a multi-tenant ERP/POS and Shopify stores, running as a .NET 8 background service with its own database schema and API endpoints.",
+    mods: [
+      ["Catalogue", "products, variants and prices pushed and published to the Online Store; import from Shopify"],
+      ["Inventory", "stock from several warehouses combined into one Shopify location, safety stock held back"],
+      ["Orders", "webhooks plus polling, customer matching, GST from the ERP's own engine, split across nearest warehouses"],
+      ["Fulfilment & invoicing", "dispatches sent as fulfilments, partial shipments included; invoices only after shipment"],
+      ["Payments & refunds", "receipts only for money received; refunds become sales returns and payment vouchers"],
+      ["Returns & cancellations", "both ways: Shopify requests go to an approval queue, ERP cancels and returns go back"],
+      ["Product images", "staged uploads with change detection and retries"],
+      ["Monitoring", "daily reconciliation and a diagnosis panel that explains errors in plain language"]
+    ],
+    tags: [".NET 8", "GraphQL", "SQL Server", "Webhooks", "~500 tests"]
+  };
+
+  const projects = [
+    { title: "Multi-tenant POS & ERP platform", meta: "Sep 2024 – present · Developer → Team Lead",
+      text: "Sales, purchase, inventory and accounting modules on a platform that serves many companies from one codebase.", tags: ["ASP.NET Core", "Angular", "SQL Server"] },
+    { title: "Vendor Portal with Business Central", meta: "Mar 2026 – present · Co-developer → Lead",
+      text: "A portal for vendors, integrated with Microsoft Dynamics 365 Business Central for product and purchase data.", tags: [".NET", "Business Central", "REST APIs"] },
+    { title: "Warehouse management & last-mile logistics", meta: "Nov 2026 – present",
+      text: "Picking, picker handover, bin-to-bin moves, shelving, run sheets, manifests, AWB series and courier payments.", tags: ["WMS", "Angular", "Stored procedures"] },
+    { title: "GST payment & finance modules", meta: "Jul 2026 – present",
+      text: "GST payment, carry-forward and merge per tax head with a GST Payment Register, plus driver cash collection and cashier deposits.", tags: ["GST", "Accounting", "SQL Server"] },
+    { title: "ERP reporting suite", meta: "May 2025 – present",
+      text: "Business reports across sales, stock and accounts, built on SQL Server stored procedures.", tags: ["T-SQL", "Reports"] },
+    { title: "Activity log", meta: "Nov 2026",
+      text: "A settings page that shows who changed what and when, across the ERP.", tags: ["Audit", ".NET"] },
+    { title: "Atomic document numbering", meta: "Aug 2026",
+      text: "Ended duplicate invoice and voucher numbers under concurrent saves with an atomic reserve per document series, rolled out to about 35 document types.", tags: ["Concurrency", "SQL Server"] },
+    { title: "Windows service monitoring & email alerts", meta: "Nov 2026",
+      text: "A monitor that watches dozens of background services, flags stopped, hung or failing runs and emails the right people until fixed.", tags: ["Windows Services", "MySQL", "ASP.NET MVC"] }
+  ];
+
+  const cases = [
+    { title: "Every rupee must match",
+      intro: "One Shopify order becomes up to six kinds of ERP documents: sales order, shipments, invoices, receipts, sales returns and payment vouchers. All automatic, retried after failures, and never posted twice.",
+      steps: [
+        ["Book the sale only when it ships", "The order posts nothing, the shipment moves stock, the invoice posts revenue and GST."],
+        ["Let the database stop duplicates", "Each document carries a unique reference behind a unique index. A timed-out invoice is adopted, not posted again."],
+        ["Receipt only money that arrived", "Received in Shopify minus already receipted, oldest invoice first. Cash on Delivery settles itself."],
+        ["Refunds follow the invoice", "One sales return per invoice touched, priced from the invoice and checked against Shopify."]
+      ],
+      result: "On a test order the customer balance closed at <em>0.00</em> and the GST difference was a 0.02 round-off." },
+    { title: "One order, many warehouses",
+      intro: "Split each Shopify order across the nearest warehouses that have the stock, without dropping a unit or half-booking a paid order.",
+      steps: [
+        ["Distance without a live API", "An offline table of about 19,000 pincodes; warehouses ranked by great-circle distance."],
+        ["Nearest first, split only when needed", "A pure, unit-tested planner. Units nobody has are held for a person, never dropped."],
+        ["Every share adds back to the paisa", "Discounts prorated, shipping split by goods value, totals checked across all legs."],
+        ["Same plan on every retry", "The plan is saved and each leg has its own unique key, so a retry creates only missing legs."]
+      ],
+      result: "Built behind a per-shop switch, <em>off by default</em>, with the old path unchanged." }
+  ];
+
+  const timeline = [
+    ["Sep 2024", "Joined as a developer", "No prior tech experience. Learned .NET, Angular and SQL Server on a live ERP."],
+    ["May 2025", "ERP reporting suite", "Reports and stored procedures across sales, stock and accounts."],
+    ["Mar 2026", "Vendor Portal + Business Central", "Co-built a vendor portal integrated with Dynamics 365 Business Central."],
+    ["Jun 2026", "Took over as Team Lead", "Planning, code review and delivery for the team."],
+    ["Jul 2026", "GST & finance modules", "GST payment, carry-forward and finance workflows."],
+    ["Sep 2026", "Shopify ⇄ ERP connector", "Project Manager for a two-way integration."],
+    ["Nov 2026", "WMS & last-mile logistics", "Picking, shelving, manifests and courier payments.", true]
+  ];
+
+  const skills = [
+    ["Backend", [".NET 8", "C#", "ASP.NET Core Web API", "ASP.NET MVC", "Entity Framework Core", "Dapper", "Windows Services", "REST APIs"]],
+    ["Frontend", ["Angular", "TypeScript", "HTML", "SCSS", "Responsive design"]],
+    ["Database", ["SQL Server", "T-SQL", "Stored procedures", "MySQL", "Query optimization", "Database design"]],
+    ["Integrations", ["Shopify GraphQL Admin API", "Webhooks", "Business Central (functional)", "System integration"]],
+    ["Domain", ["ERP", "POS", "WMS", "GST & accounting", "Multi-tenant SaaS", "E-commerce"]],
+    ["Ways of working", ["Team leadership", "Project management", "Requirements gathering", "Code review", "Git & Azure DevOps", "IIS deployment", "AI-assisted development"]]
+  ];
+
+  const $ = id => document.getElementById(id);
+  const tags = t => `<div class="tags">${t.map(x => `<span>${x}</span>`).join("")}</div>`;
+
+  $("projects").innerHTML =
+    `<article class="card big"><h3>${shopify.title}</h3><div class="meta">${shopify.meta}</div><p>${shopify.text}</p>
+      <ul>${shopify.mods.map(([a, b]) => `<li><b>${a}:</b> ${b}</li>`).join("")}</ul>${tags(shopify.tags)}</article>` +
+    projects.map(p => `<article class="card"><h3>${p.title}</h3><div class="meta">${p.meta}</div><p>${p.text}</p>${tags(p.tags)}</article>`).join("");
+
+  $("caselist").innerHTML = cases.map(c => `<div class="case">
+      <div><h3>${c.title}</h3><p>${c.intro}</p><p class="result">${c.result}</p></div>
+      <div class="steps">${c.steps.map(([a, b], i) => `<div class="step"><i>${i + 1}</i><div><b>${a}</b><span>${b}</span></div></div>`).join("")}</div>
+    </div>`).join("");
+
+  $("timeline").innerHTML = timeline.map(([d, t, s, now]) =>
+    `<div class="${now ? "now" : ""}"><time>${now ? d + " – today" : d}</time><u></u><p style="margin:0"><b>${t}</b><span>${s}</span></p></div>`).join("");
+
+  $("skilllist").innerHTML = skills.map(([h, list]) =>
+    `<div><h3>${h}</h3><div class="chips">${list.map(s => `<span>${s}</span>`).join("")}</div></div>`).join("");
+
+  const btns = [];
+  if (CONTACT.linkedin) btns.push(`<a class="btn main" href="${CONTACT.linkedin}">Connect on LinkedIn</a>`);
+  if (CONTACT.email) btns.push(`<a class="btn" href="mailto:${CONTACT.email}">${CONTACT.email}</a>`);
+  if (CONTACT.resume) btns.push(`<a class="btn" href="${CONTACT.resume}">Download resume</a>`);
+  if (!btns.length) btns.push(`<span class="btn main">Find me on LinkedIn: Yash Sharma</span>`);
+  $("contactbtns").innerHTML = btns.join("");
+
+  $("yr").textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
